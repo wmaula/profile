@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmad Watsiq Maula, MD, MPH</title>
+  <meta name="description" content="Personal profile and CV of Ahmad Watsiq Maula, MD, MPH, Lecturer and Researcher in Epidemiology at Universitas Gadjah Mada.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23032539'/%3E%3Ctext x='32' y='42' font-family='Poppins,Arial,sans-serif' font-size='26' font-weight='700' fill='%2305778B' text-anchor='middle'%3EAW%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:ital,wght@0,400;0,500;0,600;0,700&family=Raleway:ital,wght@0,400;0,600;0,700;0,800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="vendors/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="vendors/aos/aos.css" rel="stylesheet">
+  <!-- Academicons: icons for Google Scholar / ORCID / ResearchGate (not in Bootstrap Icons) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" rel="stylesheet">
+
+  <!-- Main CSS Files -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/custom.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: MyResume (adapted)
+  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  * Content adapted for Ahmad Watsiq Maula by Claude Code.
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex flex-column justify-content-center">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Home</span></a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i><span>About</span></a></li>
+        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Resume</span></a></li>
+        <li><a href="#publications"><i class="bi bi-journal-bookmark navicon"></i><span>Publications</span></a></li>
+        <li><a href="#focus-areas"><i class="bi bi-bullseye navicon"></i><span>Focus Areas</span></a></li>
+        <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span>Contact</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section light-background">
+      <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 text-center hero-text">
+            <p class="hero-eyebrow">Hello, I'm</p>
+            <h2 id="heroName"></h2>
+            <p>I'm <span class="typed" data-typed-items=""></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+            <div class="social-links justify-content-center" id="heroSocialLinks"></div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p id="aboutTagline"></p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4">
+            <img id="profilePhoto" src="" class="img-fluid rounded-circle" alt="Profile photo">
+          </div>
+          <div class="col-lg-8 content">
+            <h2 id="aboutHeadline"></h2>
+            <div id="aboutBio" class="py-2"></div>
+            <div class="row">
+              <div class="col-lg-6">
+                <ul id="personalInfoLeft"></ul>
+              </div>
+              <div class="col-lg-6">
+                <ul id="personalInfoRight"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /About Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4" id="statsRow"></div>
+      </div>
+    </section><!-- /Stats Section -->
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Resume</h2>
+        <p>Academic and professional background</p>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+
+            <h3 class="resume-title">Summary</h3>
+            <div class="resume-item pb-0" id="resumeSummary"></div>
+
+            <h3 class="resume-title">Education</h3>
+            <div id="educationList"></div>
+
+            <h3 class="resume-title">Teaching</h3>
+            <div id="teachingList"></div>
+
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+
+            <h3 class="resume-title">Research &amp; Consultation</h3>
+            <div id="experienceList"></div>
+
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+
+            <h3 class="resume-title">Training</h3>
+            <div id="trainingList"></div>
+
+            <h3 class="resume-title">Membership</h3>
+            <div id="membershipList"></div>
+
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+
+            <h3 class="resume-title">Awards</h3>
+            <div id="awardsList"></div>
+
+          </div>
+        </div>
+      </div>
+    </section><!-- /Resume Section -->
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Skills</h2>
+        <p>Technical expertise, software, and languages</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-5">
+            <h4>Technical</h4>
+            <ul id="skillsTechnical" class="skills-list"></ul>
+          </div>
+          <div class="col-lg-4">
+            <h4>Software</h4>
+            <div id="skillsSoftware" class="tag-list"></div>
+          </div>
+          <div class="col-lg-3">
+            <h4>Languages</h4>
+            <ul id="skillsLanguages" class="skills-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Skills Section -->
+
+    <!-- Publications Section -->
+    <section id="publications" class="publications section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Publications</h2>
+        <p>Peer-reviewed journal articles</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div id="publicationsList"></div>
+      </div>
+    </section><!-- /Publications Section -->
+
+    <!-- Focus Areas Section -->
+    <section id="focus-areas" class="services section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Focus Areas</h2>
+        <p>Core research themes</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4" id="focusAreasRow"></div>
+      </div>
+    </section><!-- /Focus Areas Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Get in touch</p>
+      </div>
+
+      <div class="container" data-aos="fade" data-aos-delay="100">
+        <div class="row gy-4 justify-content-center" id="contactRow"></div>
+      </div>
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container">
+      <h3 class="sitename" id="footerName"></h3>
+      <p id="footerTagline"></p>
+      <div class="social-links d-flex justify-content-center" id="footerSocialLinks"></div>
+      <div class="container">
+        <div class="copyright">
+          <span>Copyright</span> <strong class="px-1 sitename" id="footerNameCopy"></strong> <span id="footerYear"></span>
+        </div>
+        <div class="credits">
+          <!-- All the links in the footer should remain intact per the free license. -->
+          <!-- Licensing information: https://bootstrapmade.com/license/ -->
+          Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <!-- Vendor JS: framework/interaction libraries -->
+  <script src="vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Site data + render: must run before vendor-init.js so typed/purecounter attributes exist -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+
+  <!-- Vendor JS: animation/effects (read attributes filled in by render.js) -->
+  <script src="vendors/aos/aos.js"></script>
+  <script src="vendors/typed.js/typed.umd.js"></script>
+  <script src="vendors/purecounter/purecounter_vanilla.js"></script>
+
+  <!-- Template interaction script (trimmed) -->
+  <script src="assets/js/vendor-init.js"></script>
+
+</body>
+
+</html>

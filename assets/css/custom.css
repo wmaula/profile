@@ -1,0 +1,183 @@
+/* =====================================================================
+   Override warna & penyesuaian tampilan di atas assets/css/main.css
+   (file bawaan template MyResume, jangan diedit langsung supaya mudah
+   kalau suatu saat perlu update template).
+
+   Untuk ganti skema warna, cukup ubah nilai di blok :root paling atas.
+   ===================================================================== */
+
+:root {
+  --accent-color: #05778B;      /* teal: link, tombol, ikon aktif */
+  --heading-color: #032539;     /* navy: semua judul/heading */
+  --default-color: #33424B;     /* teks umum */
+  --background-color: #ffffff;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+
+  --nav-color: #032539;
+  --nav-hover-color: #05778B;
+
+  --brand-orange: #CD7200;
+  --brand-gray: #A6A6A6;
+}
+
+/* ---------------------------------------------------------------
+   Hero: teks saja, tanpa foto latar.
+----------------------------------------------------------------*/
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 60%, rgba(5, 119, 139, 0.06) 100%);
+}
+
+#hero:before {
+  display: none; /* wash overlay bawaan template tidak diperlukan tanpa foto */
+}
+
+.hero-eyebrow {
+  color: var(--brand-orange);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.hero-nickname {
+  color: var(--brand-orange);
+  font-weight: 600;
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+
+#hero .typed-cursor {
+  color: var(--accent-color);
+}
+
+/* ---------------------------------------------------------------
+   Resume: jadikan rentang tahun sebagai pill kecil supaya mudah dibaca
+----------------------------------------------------------------*/
+.resume .resume-item h5 {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  color: var(--accent-color);
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------
+   Skills section: daftar teknis/bahasa + badge software
+----------------------------------------------------------------*/
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.skills-list li {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--default-color);
+}
+
+.skills-list li i {
+  color: var(--accent-color);
+  margin-right: 6px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-list .tag {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+}
+
+/* ---------------------------------------------------------------
+   Publications (pengganti Portfolio bawaan template, tanpa galeri
+   gambar supaya tidak menampilkan foto yang tidak relevan)
+----------------------------------------------------------------*/
+.publication-item {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 10px rgba(3, 37, 57, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+
+.publication-item:hover {
+  box-shadow: 0 4px 16px rgba(3, 37, 57, 0.08);
+}
+
+.publication-item h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.pub-citation {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  margin-bottom: 0.6rem;
+}
+
+.pub-citation strong {
+  color: var(--heading-color);
+}
+
+.pub-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.pub-journal {
+  color: var(--accent-color);
+  font-style: italic;
+}
+
+.pub-year {
+  font-weight: 700;
+  color: var(--brand-orange);
+  background: color-mix(in srgb, var(--brand-orange), transparent 90%);
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* ---------------------------------------------------------------
+   Focus Areas: remap 6 warna kartu bawaan template ke palet brand
+   (2 aksen utama diberi variasi terang/gelap supaya tetap ada beda)
+----------------------------------------------------------------*/
+.services .service-item.item-cyan i,
+.services .service-item.item-cyan:hover .icon path { color: #05778B; }
+.services .service-item.item-cyan:hover .icon path { fill: #05778B; }
+
+.services .service-item.item-orange i { color: #CD7200; }
+.services .service-item.item-orange:hover .icon path { fill: #CD7200; }
+
+.services .service-item.item-teal i { color: #0A4D5C; }
+.services .service-item.item-teal:hover .icon path { fill: #0A4D5C; }
+
+.services .service-item.item-red i { color: #B85C00; }
+.services .service-item.item-red:hover .icon path { fill: #B85C00; }
+
+.services .service-item.item-indigo i { color: #032539; }
+.services .service-item.item-indigo:hover .icon path { fill: #032539; }
+
+.services .service-item.item-pink i { color: #3F8FA0; }
+.services .service-item.item-pink:hover .icon path { fill: #3F8FA0; }
