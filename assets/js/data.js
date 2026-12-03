@@ -48,7 +48,6 @@ const CV_DATA = {
     tagline: "Epidemiologist focused on tuberculosis, measles, COVID-19 and other respiratory infections, with a growing interest in infectious disease modeling.",
 
     email: "ahmad.watsiq.m@ugm.ac.id",
-    phone: "(62) 811-281-3131",
     address: "Jalan Farmako, Sekip Utara, Sleman, Yogyakarta, Indonesia",
 
     // Ganti file foto asli Bapak dengan nama "profile.jpg" di folder
