@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Ahmad Watsiq Maula</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="vendors/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/admin.css" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23032539'/%3E%3Ctext x='32' y='42' font-family='Poppins,Arial,sans-serif' font-size='22' font-weight='700' fill='%23CD7200' text-anchor='middle'%3EADM%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-left">
+      <strong>Admin CV</strong>
+      <span id="connectionStatus" class="status-pill status-off">Belum terhubung</span>
+    </div>
+    <div class="admin-topbar-right">
+      <a href="index.html" target="_blank" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-box-arrow-up-right"></i> Lihat Website
+      </a>
+      <button id="reloadBtn" class="btn btn-outline-light btn-sm" disabled>
+        <i class="bi bi-arrow-clockwise"></i> Muat Ulang
+      </button>
+      <button id="saveBtn" class="btn btn-warning btn-sm" disabled>
+        <i class="bi bi-cloud-upload"></i> Simpan ke Website
+      </button>
+    </div>
+  </header>
+
+  <div id="adminMessage" class="admin-message"></div>
+
+  <main class="admin-main">
+
+    <!-- ===================== PANEL KONEKSI ===================== -->
+    <section class="admin-card" id="setupPanel">
+      <h2><i class="bi bi-plug"></i> Hubungkan ke GitHub</h2>
+      <p class="admin-help">
+        Isi sekali saja. Data disimpan hanya di browser ini (localStorage), tidak dikirim ke mana pun
+        selain langsung ke GitHub. Lihat panduan lengkap cara membuat Token di
+        <a href="README.md" target="_blank">README.md</a> bagian Halaman Admin.
+      </p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Username GitHub</label>
+          <input type="text" id="cfgOwner" class="form-control" placeholder="mis. ahmadwatsiq">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Nama Repository</label>
+          <input type="text" id="cfgRepo" class="form-control" placeholder="mis. web-cv">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Branch</label>
+          <input type="text" id="cfgBranch" class="form-control" placeholder="main" value="main">
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Personal Access Token</label>
+          <input type="password" id="cfgToken" class="form-control" placeholder="ghp_...">
+        </div>
+        <div class="col-md-4 d-flex align-items-end gap-2">
+          <button id="connectBtn" class="btn btn-primary flex-grow-1">
+            <i class="bi bi-cloud-download"></i> Simpan &amp; Muat Data
+          </button>
+        </div>
+        <div class="col-12">
+          <button id="forgetBtn" class="btn btn-link btn-sm text-danger p-0">Lupakan token di perangkat ini</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FORM DATA (muncul setelah data dimuat) ===================== -->
+    <div id="dataForm" class="d-none">
+
+      <div class="admin-card pdf-note">
+        <strong><i class="bi bi-file-earmark-pdf me-1"></i> Diperbarui otomatis dari PDF CV</strong>
+        <p class="admin-help mb-0">
+          Pendidikan, Publikasi, Riset &amp; Konsultasi, Pengabdian, Pengajaran, HKI, Pelatihan, Keanggotaan,
+          Penghargaan, dan Keahlian diambil otomatis dari PDF CV terbaru di folder <code>cv/</code> repo ini.
+          Edit manual pada bagian tersebut akan tertimpa saat PDF baru diunggah. Profil, bio, dan fokus riset
+          tetap dikelola di sini.
+        </p>
+      </div>
+
+      <div class="accordion" id="dataAccordion">
+
+        <!-- PROFIL -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#secProfile">
+              <i class="bi bi-person-badge me-2"></i> Profil &amp; Kontak
+            </button>
+          </h2>
+          <div id="secProfile" class="accordion-collapse collapse show" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Lengkap</label>
+                  <input type="text" id="field-name" class="form-control">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Nama Panggilan</label>
+                  <input type="text" id="field-nickname" class="form-control">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Gelar</label>
+                  <input type="text" id="field-credentials" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Jabatan/Peran</label>
+                  <input type="text" id="field-role" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Departemen</label>
+                  <input type="text" id="field-department" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Institusi</label>
+                  <input type="text" id="field-institution" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Lokasi</label>
+                  <input type="text" id="field-location" class="form-control">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Tagline (kalimat pendek di halaman Home)</label>
+                  <textarea id="field-tagline" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Email</label>
+                  <input type="text" id="field-email" class="form-control">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">File CV (PDF)</label>
+                  <input type="text" id="field-cvFile" class="form-control">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Alamat</label>
+                  <textarea id="field-address" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Kata-kata efek ketik di Home (pisahkan dengan koma)</label>
+                  <input type="text" id="field-typedRoles" class="form-control" placeholder="Epidemiologist, Researcher, Lecturer">
+                </div>
+
+                <div class="col-12"><hr></div>
+                <div class="col-12"><strong>Foto Profil</strong></div>
+                <div class="col-md-6">
+                  <label class="form-label">Path file foto saat ini</label>
+                  <input type="text" id="field-photo" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Ganti dengan foto baru (opsional)</label>
+                  <input type="file" id="photoUploadInput" class="form-control" accept="image/*">
+                  <div class="admin-help">Kosongkan kalau tidak ingin mengganti foto. Foto baru akan menimpa file di path di atas.</div>
+                </div>
+
+                <div class="col-12"><hr></div>
+                <div class="col-12"><strong>Link Sosial &amp; Akademik</strong> <span class="admin-help">(kosongkan kalau belum punya)</span></div>
+                <div class="col-md-6">
+                  <label class="form-label">Google Scholar</label>
+                  <input type="text" id="field-social-googleScholar" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">LinkedIn</label>
+                  <input type="text" id="field-social-linkedin" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ORCID</label>
+                  <input type="text" id="field-social-orcid" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Scopus</label>
+                  <input type="text" id="field-social-scopus" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ResearchGate</label>
+                  <input type="text" id="field-social-researchgate" class="form-control">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TENTANG -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secAbout">
+              <i class="bi bi-file-person me-2"></i> Tentang &amp; Fokus Riset
+            </button>
+          </h2>
+          <div id="secAbout" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <strong>Paragraf Bio</strong>
+              <div id="list-bio" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="bio">+ Tambah Paragraf</button>
+
+              <hr>
+              <strong>Info Personal (tampil di halaman About)</strong>
+              <div id="list-personal" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="personal">+ Tambah Info</button>
+
+              <hr>
+              <strong>Kartu Focus Areas</strong>
+              <div id="list-focusAreas" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="focusAreas">+ Tambah Topik</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PENDIDIKAN -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secEducation">
+              <i class="bi bi-mortarboard me-2"></i> Pendidikan
+            </button>
+          </h2>
+          <div id="secEducation" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <div id="list-education" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="education">+ Tambah Pendidikan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PENGALAMAN -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secExperience">
+              <i class="bi bi-briefcase me-2"></i> Riset &amp; Konsultasi
+            </button>
+          </h2>
+          <div id="secExperience" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <div id="list-experience" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="experience">+ Tambah Pengalaman</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PENGAJARAN -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secTeaching">
+              <i class="bi bi-easel me-2"></i> Pengajaran
+            </button>
+          </h2>
+          <div id="secTeaching" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <div id="list-teaching" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="teaching">+ Tambah Pengajaran</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PELATIHAN, KEANGGOTAAN, PENGHARGAAN -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secTraining">
+              <i class="bi bi-award me-2"></i> Pengabdian, HKI, Pelatihan, Keanggotaan &amp; Penghargaan
+            </button>
+          </h2>
+          <div id="secTraining" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <strong>Pengabdian kepada Masyarakat</strong>
+              <div id="list-communityService" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="communityService">+ Tambah Pengabdian</button>
+
+              <hr>
+              <strong>Hak Kekayaan Intelektual</strong>
+              <div id="list-intellectualProperty" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="intellectualProperty">+ Tambah HKI</button>
+
+              <hr>
+              <strong>Pelatihan</strong>
+              <div id="list-training" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="training">+ Tambah Pelatihan</button>
+
+              <hr>
+              <strong>Keanggotaan</strong>
+              <div id="list-membership" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="membership">+ Tambah Keanggotaan</button>
+
+              <hr>
+              <strong>Penghargaan</strong>
+              <div id="list-awards" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="awards">+ Tambah Penghargaan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secSkills">
+              <i class="bi bi-tools me-2"></i> Keahlian
+            </button>
+          </h2>
+          <div id="secSkills" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+              <strong>Keahlian Teknis</strong>
+              <div id="list-technical" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="technical">+ Tambah Keahlian</button>
+
+              <hr>
+              <strong>Software</strong>
+              <div id="list-software" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="software">+ Tambah Software</button>
+
+              <hr>
+              <strong>Bahasa</strong>
+              <div id="list-languages" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="languages">+ Tambah Bahasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PUBLIKASI -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#secPublications">
+              <i class="bi bi-journal-bookmark me-2"></i> Publikasi
+            </button>
+          </h2>
+          <div id="secPublications" class="accordion-collapse collapse" data-bs-parent="#dataAccordion">
+            <div class="accordion-body">
+
+              <!-- Impor dari CV Builder (cv_data.json) -->
+              <div class="import-card">
+                <strong><i class="bi bi-file-earmark-arrow-up me-1"></i> Impor dari CV Builder (cv_data.json)</strong>
+                <p class="admin-help mb-2">
+                  Pakai ini setelah pembaruan berkala CV (1 Maret dan 1 Oktober). Unggah file
+                  <code>cv_data.json</code> dari folder <code>cv-builder</code> di proyek CV Ahmad Watsiq Maula.
+                  Daftar publikasi website akan mengikuti daftar CV (jurnal internasional bereputasi dengan DOI).
+                </p>
+                <input type="file" id="cvImportFile" class="form-control form-control-sm" accept=".json,application/json">
+                <div id="cvImportStatus" class="import-status d-none"></div>
+
+                <div id="cvImportReview" class="d-none">
+                  <div id="cvImportSummary" class="import-summary"></div>
+
+                  <div class="import-modes">
+                    <label class="import-mode">
+                      <input type="radio" name="cvImportMode" value="replace" checked>
+                      <span><strong>Ganti seluruh daftar</strong> dengan daftar CV (disarankan, website sama persis dengan CV)</span>
+                    </label>
+                    <label class="import-mode">
+                      <input type="radio" name="cvImportMode" value="merge">
+                      <span><strong>Gabungkan</strong>: tambah yang baru, lengkapi detail yang cocok, pertahankan entri lain</span>
+                    </label>
+                  </div>
+
+                  <div id="cvImportPlan" class="import-plan"></div>
+
+                  <div class="import-buttons mt-3">
+                    <button type="button" id="cvImportCancel" class="btn btn-sm btn-outline-secondary">Batal</button>
+                    <button type="button" id="cvImportApply" class="btn btn-sm btn-primary">Terapkan ke daftar publikasi</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Impor dari Google Scholar -->
+              <div class="import-card">
+                <strong><i class="bi bi-cloud-upload me-1"></i> Impor dari Google Scholar</strong>
+                <p class="admin-help mb-2">
+                  Unggah file hasil ekspor profil Google Scholar (CSV, BibTeX, RefMan .ris, atau EndNote .enw).
+                  Bapak bisa memilih entri mana saja yang ditambahkan.
+                </p>
+
+                <details class="import-help">
+                  <summary>Cara mengekspor dari Google Scholar</summary>
+                  <ol>
+                    <li>Buka profil Google Scholar Bapak.</li>
+                    <li>Klik <em>Show more</em> di bawah tabel sampai semua artikel tampil. Kalau tidak, hanya sekitar 20 artikel pertama yang ikut terekspor.</li>
+                    <li>Centang kotak di kiri atas tabel untuk memilih semua artikel, lalu klik <em>Export</em>.</li>
+                    <li>Pilih <strong>CSV</strong> (paling mudah, file <code>citations.csv</code> akan terunduh), atau format lain.</li>
+                    <li>Unggah file tersebut di bawah ini.</li>
+                  </ol>
+                  <p class="admin-help mb-0">
+                    Khusus BibTeX, Google menampilkan teksnya di tab baru dan tidak mengunduh file. Salin semua teksnya,
+                    lalu tempel di kotak "Tempel teks" di bawah.
+                  </p>
+                </details>
+
+                <div class="mt-3">
+                  <label class="form-label">Unggah file ekspor</label>
+                  <input type="file" id="importFile" class="form-control form-control-sm" accept=".csv,.bib,.bibtex,.ris,.enw,.txt,text/csv,text/plain">
+                </div>
+
+                <details class="import-help">
+                  <summary>Tempel teks (untuk BibTeX atau bila tidak punya file)</summary>
+                  <textarea id="importPaste" class="form-control form-control-sm mt-2" rows="5" placeholder="@article{..."></textarea>
+                  <button type="button" id="importPasteBtn" class="btn btn-sm btn-outline-secondary mt-2">Baca teks</button>
+                </details>
+
+                <div id="importStatus" class="import-status d-none"></div>
+
+                <div id="importReview" class="d-none">
+                  <div id="importSummary" class="import-summary"></div>
+                  <div id="importList" class="import-list"></div>
+                  <div class="import-actions">
+                    <label class="import-sort">
+                      <input type="checkbox" id="importSort" checked>
+                      Urutkan publikasi dari tahun terbaru setelah ditambahkan
+                    </label>
+                    <div class="import-buttons">
+                      <button type="button" id="importSelectNew" class="btn btn-sm btn-outline-secondary">Pilih semua yang baru</button>
+                      <button type="button" id="importSelectNone" class="btn btn-sm btn-outline-secondary">Kosongkan pilihan</button>
+                      <button type="button" id="importCancel" class="btn btn-sm btn-outline-secondary">Batal</button>
+                      <button type="button" id="importApply" class="btn btn-sm btn-primary">Tambahkan yang dipilih (0)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <strong>Daftar Publikasi</strong>
+              <div id="list-publications" class="admin-list"></div>
+              <button class="btn btn-sm btn-outline-secondary mt-2" data-add-list="publications">+ Tambah Publikasi</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="admin-bottom-save">
+        <button id="saveBtnBottom" class="btn btn-warning btn-lg">
+          <i class="bi bi-cloud-upload"></i> Simpan Semua Perubahan ke Website
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/scholar-import.js"></script>
+  <script src="assets/js/cv-import.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+
+</html>
