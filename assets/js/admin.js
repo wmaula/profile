@@ -1,5 +1,5 @@
 /* =====================================================================
-   Logika halaman admin (admin.html). Tidak digunakan oleh index.html.
+   Logika halaman admin (admin.html). Tidak digunakan oleh halaman publik.
 
    Alur singkat:
    1. Simpan username/repo/branch/token GitHub (localStorage, hanya di
@@ -58,6 +58,14 @@
       { key: "institution", label: "Penyelenggara" },
       { key: "period", label: "Periode" }
     ]},
+    { key: "communityService", path: ["communityService"], itemLabel: "Pengabdian", fields: [
+      { key: "title", label: "Kegiatan", type: "textarea" },
+      { key: "period", label: "Periode" }
+    ]},
+    { key: "intellectualProperty", path: ["intellectualProperty"], itemLabel: "HKI", fields: [
+      { key: "title", label: "Judul dan jenis HKI" },
+      { key: "period", label: "Tahun" }
+    ]},
     { key: "membership", path: ["membership"], itemLabel: "Keanggotaan", fields: [
       { key: "name", label: "Nama Organisasi" },
       { key: "period", label: "Periode" }
@@ -96,13 +104,13 @@
     ["field-location", ["profile", "location"]],
     ["field-tagline", ["profile", "tagline"]],
     ["field-email", ["profile", "email"]],
-    ["field-phone", ["profile", "phone"]],
     ["field-cvFile", ["profile", "cvFile"]],
     ["field-address", ["profile", "address"]],
     ["field-photo", ["profile", "photo"]],
     ["field-social-googleScholar", ["profile", "social", "googleScholar"]],
     ["field-social-linkedin", ["profile", "social", "linkedin"]],
     ["field-social-orcid", ["profile", "social", "orcid"]],
+    ["field-social-scopus", ["profile", "social", "scopus"]],
     ["field-social-researchgate", ["profile", "social", "researchgate"]]
   ];
 
@@ -213,6 +221,8 @@
       const jsContent = base64ToUtf8(json.content);
       const extracted = new Function(jsContent + "\nreturn CV_DATA;")();
       formState = JSON.parse(JSON.stringify(extracted));
+      LIST_CONFIGS.forEach(c => { if (!Array.isArray(getPath(formState, c.path))) setPath(formState, c.path, []); });
+      if (formState.profile) delete formState.profile.phone; // nomor HP tidak ditampilkan/disimpan lagi
       renderAllSections();
       resetImport();
       setImportStatus("", "");
@@ -237,7 +247,7 @@
   }
 
   async function uploadPhoto() {
-    const path = (formState.profile.photo || "assets/img/profile.jpg").replace(/^\/+/, "");
+    const path = (formState.profile.photo || "assets/img/profile.png").replace(/^\/+/, "");
     const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);

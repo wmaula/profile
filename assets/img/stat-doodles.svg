@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <!-- Pola coretan statistik untuk latar academic.html (diulang & dianimasikan lewat CSS). -->
+  <g fill="none" stroke="#032539" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- kurva normal + garis mean -->
+    <path d="M22 118 C58 117 68 44 100 42 C132 44 142 117 178 118"/>
+    <path d="M100 44 L100 118" stroke-dasharray="3 5"/>
+    <path d="M18 120 L182 120"/>
+
+    <!-- Kaplan-Meier -->
+    <path d="M262 36 L262 132 L452 132"/>
+    <path d="M262 44 L298 44 L298 58 L330 58 L330 76 L366 76 L366 90 L402 90 L402 104 L446 104"/>
+    <path d="M314 54 l0 8 M350 72 l0 8 M388 86 l0 8"/>
+
+    <!-- forest plot -->
+    <path d="M118 180 L118 298" stroke-dasharray="4 4"/>
+    <path d="M70 196 L150 196"/><rect x="104" y="192" width="8" height="8" fill="#032539"/>
+    <path d="M98 222 L176 222"/><rect x="132" y="218" width="8" height="8" fill="#032539"/>
+    <path d="M60 248 L128 248"/><rect x="88" y="244" width="8" height="8" fill="#032539"/>
+    <path d="M110 274 L196 274"/><rect x="146" y="270" width="8" height="8" fill="#032539"/>
+    <path d="M112 290 L126 284 L140 290 L126 296 Z"/>
+
+    <!-- scatter + garis regresi -->
+    <path d="M262 316 L262 196 M262 316 L452 316"/>
+    <path d="M270 302 C330 276 380 246 446 214"/>
+    <g fill="#032539" stroke="none">
+      <circle cx="282" cy="300" r="2.6"/><circle cx="296" cy="286" r="2.6"/><circle cx="312" cy="294" r="2.6"/>
+      <circle cx="326" cy="272" r="2.6"/><circle cx="344" cy="278" r="2.6"/><circle cx="358" cy="256" r="2.6"/>
+      <circle cx="372" cy="262" r="2.6"/><circle cx="390" cy="240" r="2.6"/><circle cx="404" cy="248" r="2.6"/>
+      <circle cx="420" cy="226" r="2.6"/><circle cx="436" cy="232" r="2.6"/>
+    </g>
+
+    <!-- histogram -->
+    <path d="M30 454 L206 454"/>
+    <path d="M38 454 L38 434 L60 434 L60 454 M60 454 L60 410 L82 410 L82 454 M82 454 L82 378 L104 378 L104 454
+             M104 454 L104 364 L126 364 L126 454 M126 454 L126 392 L148 392 L148 454 M148 454 L148 420 L170 420 L170 454
+             M170 454 L170 440 L192 440 L192 454"/>
+
+    <!-- box plot -->
+    <path d="M300 410 L330 410 M410 410 L438 410 M300 400 L300 420 M438 400 L438 420"/>
+    <rect x="330" y="394" width="80" height="32" rx="2"/>
+    <path d="M366 394 L366 426"/>
+    <circle cx="456" cy="410" r="3"/>
+
+    <!-- kurva SIR kecil -->
+    <path d="M232 388 C246 388 252 360 268 356"/>
+    <path d="M222 360 C238 362 244 392 266 394" stroke-dasharray="2 4"/>
+  </g>
+
+  <g fill="#032539" font-family="Georgia, 'Times New Roman', serif" font-style="italic">
+    <text x="94" y="36" font-size="15">μ</text>
+    <text x="206" y="88" font-size="28">Σ</text>
+    <text x="34" y="172" font-size="13">95% CI</text>
+    <text x="196" y="246" font-size="14">OR</text>
+    <text x="426" y="180" font-size="16">β₁</text>
+    <text x="212" y="336" font-size="13">p &lt; 0.05</text>
+    <text x="14" y="334" font-size="18">σ²</text>
+    <text x="432" y="366" font-size="16">R₀</text>
+    <text x="232" y="468" font-size="18">χ²</text>
+    <text x="364" y="160" font-size="13">S(t)</text>
+  </g>
+</svg>

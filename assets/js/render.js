@@ -62,6 +62,7 @@
     if (social.googleScholar) items.push({ href: social.googleScholar, icon: "ai ai-google-scholar", label: "Google Scholar" });
     if (social.linkedin) items.push({ href: social.linkedin, icon: "bi bi-linkedin", label: "LinkedIn" });
     if (social.orcid) items.push({ href: social.orcid, icon: "ai ai-orcid", label: "ORCID" });
+    if (social.scopus) items.push({ href: social.scopus, icon: "ai ai-scopus", label: "Scopus" });
     if (social.researchgate) items.push({ href: social.researchgate, icon: "ai ai-researchgate", label: "ResearchGate" });
 
     return items.map(it => `
@@ -157,7 +158,6 @@
       <p><em>${escapeHTML(p.tagline)}</em></p>
       <ul>
         <li>${escapeHTML(p.address)}</li>
-        <li>${escapeHTML(p.phone)}</li>
         <li>${p.email ? `<a href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a>` : ""}</li>
       </ul>
     `);
@@ -276,7 +276,7 @@
       return `
         <div class="publication-item" data-aos="fade-up">
           <h4>${titleInner}</h4>
-          ${citation ? `<div class="pub-citation">${citation}</div>` : ""}
+          ${citation ? `<div class="pub-citation">${citation}</div>` : (pub.doi ? `<div class="pub-citation"><a href="https://doi.org/${escapeHTML(pub.doi)}" target="_blank" rel="noopener">doi:${escapeHTML(pub.doi)}</a></div>` : "")}
           <div class="pub-meta">
             ${pub.journal ? `<span class="pub-journal">${escapeHTML(pub.journal)}</span>` : ""}
             ${pub.year ? `<span class="pub-year">${escapeHTML(pub.year)}</span>` : ""}
@@ -324,11 +324,10 @@
     const p = data.profile;
     const items = [
       { icon: "bi-geo-alt", label: "Address", value: p.address },
-      { icon: "bi-telephone", label: "Call Us", value: p.phone },
       { icon: "bi-envelope", label: "Email Us", value: p.email ? `<a href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a>` : "" }
     ];
     set("contactRow", items.map(it => `
-      <div class="col-lg-4">
+      <div class="col-lg-5 col-md-6">
         <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
           <i class="bi ${it.icon} flex-shrink-0"></i>
           <div>
