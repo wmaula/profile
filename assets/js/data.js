@@ -1,6 +1,6 @@
-/* File ini dikelola lewat admin.html dan diperbarui otomatis dari PDF CV
-   (scripts/cv_pdf_to_data.py). Bisa juga diedit manual, asal formatnya tetap
-   objek JavaScript yang valid (teks pakai tanda kutip dua, seperti JSON). */
+/* File ini dikelola lewat admin.html. Semua isi CV ada di objek
+   di bawah ini. Bisa juga diedit manual, asal formatnya tetap objek
+   JavaScript yang valid (teks pakai tanda kutip dua, seperti JSON). */
 
 const CV_DATA = {
   "profile": {
@@ -22,7 +22,7 @@ const CV_DATA = {
       "orcid": "https://orcid.org/0000-0003-1494-5403",
       "researchgate": "",
       "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57203413835",
-      "github": ""
+      "github": "github.com/wmaula"
     },
     "typedRoles": [
       "Epidemiologist",
