@@ -168,17 +168,43 @@
     });
   }
 
-  /* ---------- localStorage config ---------- */
+  /* ---------- penyimpanan config ----------
+     Username/repo/branch disimpan di localStorage. Token hanya disimpan
+     permanen (localStorage) kalau "Ingat token" dicentang; kalau tidak,
+     token disimpan di sessionStorage dan hilang saat tab/browser ditutup. */
+  const SESSION_TOKEN_KEY = "cvAdminToken_session";
+  let rememberToken = false;
+
   function loadConfig() {
+    let cfg = { owner: "", repo: "", branch: "main", token: "" };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { owner: "", repo: "", branch: "main", token: "" };
-    } catch (e) {
-      return { owner: "", repo: "", branch: "main", token: "" };
+      if (raw) cfg = Object.assign(cfg, JSON.parse(raw));
+    } catch (e) { /* abaikan config rusak */ }
+    rememberToken = !!cfg.token;
+    if (!cfg.token) {
+      try { cfg.token = sessionStorage.getItem(SESSION_TOKEN_KEY) || ""; } catch (e) { /* abaikan */ }
     }
+    return cfg;
   }
   function persistConfig() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    const saved = { owner: config.owner, repo: config.repo, branch: config.branch,
+                    token: rememberToken ? config.token : "" };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    try {
+      if (rememberToken) sessionStorage.removeItem(SESSION_TOKEN_KEY);
+      else sessionStorage.setItem(SESSION_TOKEN_KEY, config.token);
+    } catch (e) { /* abaikan */ }
+  }
+
+  /* Tebak username & repo dari alamat GitHub Pages,
+     mis. https://wmaula.github.io/profile/admin.html -> wmaula / profile */
+  function guessRepoFromLocation() {
+    const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if (!m) return null;
+    const first = location.pathname.split("/").filter(Boolean)[0] || "";
+    const repo = first && !/\.html?$/i.test(first) ? first : m[1] + ".github.io";
+    return { owner: m[1], repo: repo };
   }
 
   /* ---------- GitHub API ---------- */
@@ -753,6 +779,7 @@
       branch: el("cfgBranch").value.trim() || "main",
       token: el("cfgToken").value.trim()
     };
+    rememberToken = el("cfgRemember").checked;
     if (!config.owner || !config.repo || !config.token) {
       showMessage("error", "Username, nama repository, dan token wajib diisi.");
       return;
@@ -772,9 +799,13 @@
   el("forgetBtn").addEventListener("click", () => {
     if (!confirm("Hapus token tersimpan di perangkat ini?")) return;
     localStorage.removeItem(STORAGE_KEY);
-    config = { owner: "", repo: "", branch: "main", token: "" };
-    el("cfgOwner").value = "";
-    el("cfgRepo").value = "";
+    try { sessionStorage.removeItem(SESSION_TOKEN_KEY); } catch (e) { /* abaikan */ }
+    const guess = guessRepoFromLocation() || { owner: "", repo: "" };
+    config = { owner: guess.owner, repo: guess.repo, branch: "main", token: "" };
+    rememberToken = false;
+    el("cfgRemember").checked = false;
+    el("cfgOwner").value = config.owner;
+    el("cfgRepo").value = config.repo;
     el("cfgBranch").value = "main";
     el("cfgToken").value = "";
     formState = null;
@@ -792,6 +823,16 @@
 
   /* ---------- init ---------- */
   config = loadConfig();
+  const guess = guessRepoFromLocation();
+  if (guess) {
+    if (!config.owner) config.owner = guess.owner;
+    if (!config.repo) config.repo = guess.repo;
+  }
+  el("cfgRemember").checked = rememberToken;
+  if (config.owner && config.repo) {
+    el("readmeLink").href = "https://github.com/" + encodeURIComponent(config.owner) + "/" +
+      encodeURIComponent(config.repo) + "#5-halaman-admin";
+  }
   el("cfgOwner").value = config.owner || "";
   el("cfgRepo").value = config.repo || "";
   el("cfgBranch").value = config.branch || "main";
