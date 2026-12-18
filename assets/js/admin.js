@@ -111,6 +111,7 @@
     ["field-social-linkedin", ["profile", "social", "linkedin"]],
     ["field-social-orcid", ["profile", "social", "orcid"]],
     ["field-social-scopus", ["profile", "social", "scopus"]],
+    ["field-social-github", ["profile", "social", "github"]],
     ["field-social-researchgate", ["profile", "social", "researchgate"]]
   ];
 

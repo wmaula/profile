@@ -21,7 +21,8 @@ const CV_DATA = {
       "linkedin": "",
       "orcid": "https://orcid.org/0000-0003-1494-5403",
       "researchgate": "",
-      "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57203413835"
+      "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57203413835",
+      "github": ""
     },
     "typedRoles": [
       "Epidemiologist",

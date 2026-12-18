@@ -45,6 +45,12 @@
   if (social.orcid) links.push(`<li><a href="${esc(social.orcid)}" target="_blank" rel="noopener"><i class="ai ai-orcid"></i>ORCID</a></li>`);
   if (social.googleScholar) links.push(`<li><a href="${esc(social.googleScholar)}" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Google Scholar</a></li>`);
   if (social.scopus) links.push(`<li><a href="${esc(social.scopus)}" target="_blank" rel="noopener"><i class="ai ai-scopus"></i>Scopus</a></li>`);
+  // GitHub: pakai link dari data.js; kalau kosong dan situs dibuka dari
+  // <username>.github.io, link dibentuk otomatis dari username tersebut.
+  let github = social.github || "";
+  const ghHost = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (!github && ghHost) github = "https://github.com/" + ghHost[1];
+  if (github) links.push(`<li><a href="${esc(github)}" target="_blank" rel="noopener"><i class="bi bi-github"></i>GitHub</a></li>`);
   if (social.researchgate) links.push(`<li><a href="${esc(social.researchgate)}" target="_blank" rel="noopener"><i class="ai ai-researchgate"></i>ResearchGate</a></li>`);
   if (social.linkedin) links.push(`<li><a href="${esc(social.linkedin)}" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i>LinkedIn</a></li>`);
   if (p.cvFile) links.push(`<li><a class="cv-btn" href="${esc(encodeURI(p.cvFile))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i>Download CV (PDF)</a></li>`);
