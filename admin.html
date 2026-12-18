@@ -44,18 +44,18 @@
     <section class="admin-card" id="setupPanel">
       <h2><i class="bi bi-plug"></i> Hubungkan ke GitHub</h2>
       <p class="admin-help">
-        Isi sekali saja. Data disimpan hanya di browser ini (localStorage), tidak dikirim ke mana pun
-        selain langsung ke GitHub. Lihat panduan lengkap cara membuat Token di
-        <a href="README.md" target="_blank">README.md</a> bagian Halaman Admin.
+        Username dan repository terisi otomatis dari alamat website. Token hanya dikirim langsung
+        ke GitHub, tidak ke tempat lain. Lihat panduan cara membuat token di
+        <a id="readmeLink" href="README.md" target="_blank" rel="noopener">README</a> bagian Halaman Admin.
       </p>
       <div class="row g-3">
         <div class="col-md-4">
           <label class="form-label">Username GitHub</label>
-          <input type="text" id="cfgOwner" class="form-control" placeholder="mis. ahmadwatsiq">
+          <input type="text" id="cfgOwner" class="form-control" placeholder="mis. wmaula">
         </div>
         <div class="col-md-4">
           <label class="form-label">Nama Repository</label>
-          <input type="text" id="cfgRepo" class="form-control" placeholder="mis. web-cv">
+          <input type="text" id="cfgRepo" class="form-control" placeholder="mis. profile">
         </div>
         <div class="col-md-4">
           <label class="form-label">Branch</label>
@@ -69,6 +69,13 @@
           <button id="connectBtn" class="btn btn-primary flex-grow-1">
             <i class="bi bi-cloud-download"></i> Simpan &amp; Muat Data
           </button>
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="cfgRemember">
+            <label class="form-check-label" for="cfgRemember">Ingat token di perangkat ini</label>
+            <div class="admin-help">Centang hanya di laptop pribadi. Kalau tidak dicentang, token terhapus otomatis saat tab ditutup.</div>
+          </div>
         </div>
         <div class="col-12">
           <button id="forgetBtn" class="btn btn-link btn-sm text-danger p-0">Lupakan token di perangkat ini</button>
